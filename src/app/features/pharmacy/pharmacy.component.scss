@@ -1,0 +1,61 @@
+.pharmacy-container {
+  padding: 0;
+  min-height: calc(100vh - 48px);
+  background: transparent;
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+.page-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+.header-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.main-content {
+  flex: 1;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-bar {
+  padding: 0.75rem;
+  border-bottom: 1px solid #f1f5f9;
+  background: #fff;
+}
+
+.cell-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.sub-text {
+  font-size: 0.65rem;
+  color: #94a3b8;
+}
+
+.text-right {
+  text-align: right;
+}
+.text-center {
+  text-align: center;
+}
+.text-xs {
+  font-size: 0.75rem;
+}
+.font-bold {
+  font-weight: 700;
+}

@@ -1,0 +1,238 @@
+@import "primeicons/primeicons.css";
+
+:root {
+  --primary-color: #2563eb; /* Blue-600 */
+  --bg-color: #ffffff; /* Pure White */
+  --text-size: 13px;
+  --header-height: 48px;
+  --sidebar-width: 180px;
+
+  /* PrimeNG Token Overrides - Minimalist Blue & Gray */
+  /* Map light variance to Gray to avoid "light blue backgrounds" everywhere */
+  --primary-50: #f9fafb;
+  --primary-100: #f3f4f6;
+  --primary-200: #e5e7eb;
+  --primary-300: #d1d5db;
+  --primary-400: #9ca3af;
+  --primary-500: #2563eb; /* Actual Accent starts here */
+  --primary-600: #1d4ed8;
+  --primary-700: #1e40af;
+  --primary-800: #1e3a8a;
+  --primary-900: #172554;
+
+  /* Force Semantic Colors to Blue/Monochrome if desired? 
+     I'll leave semantic colors alone for now, but the User said "very less colors".
+     If 'Success' tags are distracting, I can override them. */
+}
+
+// Global Resets for Enterprise Look
+* {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: #111827; /* Gray-900 */
+  font-size: var(--text-size);
+  -webkit-font-smoothing: antialiased;
+}
+
+.main-layout {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-area {
+  padding: 0.75rem;
+  flex: 1;
+  background-color: #f9fafb;
+}
+
+// Global Table Compactness Overrides
+.p-datatable {
+  &.p-datatable-sm {
+    .p-datatable-thead > tr > th {
+      padding: 0.25rem 0.5rem !important;
+      font-size: 0.725rem;
+      background: #ffffff !important; /* White headers */
+      color: #6b7280 !important; /* Gray-500 */
+      font-weight: 700;
+      border-bottom: 2px solid #e5e7eb; /* Stronger border, no bg color */
+      text-transform: uppercase;
+    }
+    .p-datatable-tbody > tr > td {
+      padding: 0.15rem 0.5rem !important;
+      font-size: 0.725rem;
+      height: 28px;
+      color: #111827;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .p-datatable-tbody > tr.p-highlight {
+      background: #f9fafb !important; /* Gray-50 Selection */
+      color: #111827 !important;
+      font-weight: 600;
+    }
+  }
+}
+
+.p-tag {
+  padding: 0.15rem 0.4rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.p-card {
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb; /* Gray-200 */
+}
+
+.p-card .p-card-body {
+  padding: 0.75rem !important;
+}
+
+.p-card .p-card-title {
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.5rem;
+  color: #111827 !important;
+}
+
+// Global KPI Grid Styles
+.kpi-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+.kpi-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.kpi-card {
+  flex: 1 0 140px;
+  background: white;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &.mini {
+    padding: 0.5rem 0.75rem;
+  }
+
+  .label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #6b7280; /* Gray-500 */
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+  }
+
+  .value {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #111827; /* Gray-900 */
+    line-height: 1.2;
+  }
+
+  .sub-text {
+    font-size: 0.7rem;
+    color: #9ca3af; /* Gray-400 */
+    margin-top: 0.1rem;
+  }
+
+  /* Minimalist Accents - Only Blue, plus Warn/Danger */
+  &.blue,
+  &.green,
+  &.purple,
+  &.cyan {
+    border-left: 3px solid #2563eb; /* All accent/positive cards use Blue */
+  }
+  &.red {
+    border-left: 3px solid #ef4444; /* Keep Red */
+  }
+  &.orange {
+    border-left: 3px solid #f97316; /* Keep Orange */
+  }
+}
+
+/* Remove colored text overrides, rely on Tailwind Grays */
+.text-slate-500,
+.text-gray-500 {
+  color: #6b7280 !important;
+}
+.text-slate-600,
+.text-gray-600 {
+  color: #4b5563 !important;
+}
+.text-slate-700,
+.text-gray-700 {
+  color: #374151 !important;
+}
+
+/* Force Blue Theme on Buttons & Tags */
+.p-button:not(.p-button-secondary):not(.p-button-success):not(
+    .p-button-info
+  ):not(.p-button-warning):not(.p-button-help):not(.p-button-danger):not(
+    .p-button-outlined
+  ):not(.p-button-text) {
+  background: #2563eb !important;
+  border: 1px solid #2563eb !important;
+}
+.p-button:not(.p-button-secondary):not(.p-button-success):not(
+    .p-button-info
+  ):not(.p-button-warning):not(.p-button-help):not(.p-button-danger):not(
+    .p-button-outlined
+  ):not(.p-button-text):enabled:hover {
+  background: #1d4ed8 !important;
+  border-color: #1d4ed8 !important;
+}
+
+.p-button.p-button-outlined {
+  color: #2563eb !important;
+  border-color: #e5e7eb !important;
+}
+
+/* Remap Success (Green) to Blue for strict styling if desired, 
+   or keep Green for data? User "saw green buttons" (Action) vs Tags (Data).
+   I will FORCE Success Tags to Blue to stay safe with "very less colors". */
+.p-tag.p-tag-success {
+  background-color: #dbeafe !important;
+  color: #1e40af !important;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --sidebar-width: 0px;
+  }
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1000;
+  }
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  .main-layout {
+    margin-left: 0;
+  }
+
+  /* Show hamburger menu logic would be needed in AppComponent,
+     but for now just ensure content fits */
+}

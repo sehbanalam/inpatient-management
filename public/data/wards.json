@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "ICU",
+    "totalBeds": 10,
+    "occupiedBeds": 4,
+    "availableBeds": 6,
+    "status": "Busy"
+  },
+  {
+    "id": 2,
+    "name": "General Ward",
+    "totalBeds": 50,
+    "occupiedBeds": 42,
+    "availableBeds": 8,
+    "status": "High Occupancy"
+  },
+  {
+    "id": 3,
+    "name": "Maternity",
+    "totalBeds": 20,
+    "occupiedBeds": 12,
+    "availableBeds": 8,
+    "status": "Normal"
+  },
+  {
+    "id": 4,
+    "name": "Emergency",
+    "totalBeds": 15,
+    "occupiedBeds": 14,
+    "availableBeds": 1,
+    "status": "Critical"
+  },
+  {
+    "id": 5,
+    "name": "Pediatric",
+    "totalBeds": 25,
+    "occupiedBeds": 15,
+    "availableBeds": 10,
+    "status": "Normal"
+  }
+]

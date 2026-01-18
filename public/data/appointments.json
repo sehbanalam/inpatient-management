@@ -1,0 +1,79 @@
+[
+  {
+    "id": 1,
+    "time": "09:00 AM",
+    "patientName": "Ramesh Gupta",
+    "patientId": "P-101",
+    "reason": "General Checkup",
+    "doctorName": "Dr. Sarah Smith",
+    "doctorAvatar": "assets/avatars/doc1.png",
+    "type": "Consultation",
+    "status": "Completed"
+  },
+  {
+    "id": 2,
+    "time": "09:30 AM",
+    "patientName": "Sita Verma",
+    "patientId": "P-102",
+    "reason": "Blood Pressure Follow-up",
+    "doctorName": "Dr. Mike Jones",
+    "doctorAvatar": "assets/avatars/doc2.png",
+    "type": "Follow-up",
+    "status": "In Progress"
+  },
+  {
+    "id": 3,
+    "time": "10:15 AM",
+    "patientName": "Amit Patel",
+    "patientId": "P-103",
+    "reason": "Cardiac Consultation",
+    "doctorName": "Dr. Emily Blunt",
+    "doctorAvatar": "assets/avatars/doc3.png",
+    "type": "Emergency",
+    "status": "Scheduled"
+  },
+  {
+    "id": 4,
+    "time": "11:00 AM",
+    "patientName": "Priya Sharma",
+    "patientId": "P-104",
+    "reason": "Prenatal Checkup",
+    "doctorName": "Dr. Sarah Smith",
+    "doctorAvatar": "assets/avatars/doc1.png",
+    "type": "Consultation",
+    "status": "Scheduled"
+  },
+  {
+    "id": 5,
+    "time": "11:45 AM",
+    "patientName": "John Doe",
+    "patientId": "P-105",
+    "reason": "Orthopedic Review",
+    "doctorName": "Dr. Mike Jones",
+    "doctorAvatar": "assets/avatars/doc2.png",
+    "type": "Follow-up",
+    "status": "Scheduled"
+  },
+  {
+    "id": 6,
+    "time": "02:00 PM",
+    "patientName": "Jane Doe",
+    "patientId": "P-106",
+    "reason": "Neurology Consult",
+    "doctorName": "Dr. Emily Blunt",
+    "doctorAvatar": "assets/avatars/doc3.png",
+    "type": "Consultation",
+    "status": "Scheduled"
+  },
+  {
+    "id": 7,
+    "time": "03:30 PM",
+    "patientName": "Vicky Singh",
+    "patientId": "P-107",
+    "reason": "Diabetes Management",
+    "doctorName": "Dr. Sarah Smith",
+    "doctorAvatar": "assets/avatars/doc1.png",
+    "type": "Follow-up",
+    "status": "Scheduled"
+  }
+]

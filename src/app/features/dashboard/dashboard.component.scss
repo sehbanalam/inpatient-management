@@ -1,0 +1,199 @@
+/* PrimeNG styles handled globally */
+
+/* Since this is a new file, I'll just paste the extracted styles here */
+.dashboard-container {
+  padding: 0;
+  background: transparent;
+  min-height: calc(100vh - 48px);
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.75rem;
+}
+.live-indicator {
+  font-size: 0.65rem;
+  color: #22c55e;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  animation: blink 2s infinite;
+}
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.last-updated {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.grid {
+  display: grid;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.items-baseline {
+  align-items: baseline;
+}
+.w-full {
+  width: 100%;
+}
+.h-full {
+  height: 100%;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+.text-green-500 {
+  color: #22c55e;
+}
+.text-red-500 {
+  color: #ef4444;
+}
+.bg-red-50 {
+  background-color: #fef2f2;
+}
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.sev-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.high {
+  background: #fee2e2;
+  color: #ef4444;
+}
+.critical {
+  background: #7f1d1d;
+  color: white;
+}
+.medium {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.billing-summary-row {
+  display: flex;
+  gap: 2rem;
+  padding: 0.5rem;
+}
+.bill-item {
+  display: flex;
+  flex-direction: column;
+}
+.bill-item .l {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+.bill-item .v {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+.text-danger {
+  color: #ef4444;
+}
+.text-warn {
+  color: #f59e0b;
+}
+.text-right {
+  text-align: right;
+}
+.font-bold {
+  font-weight: 700;
+}
+/* Existing styles... */
+
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
+.col-span-1 {
+  grid-column: span 1 / span 1;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+.pb-4 {
+  padding-bottom: 1rem;
+}
+
+.text-tiny {
+  font-size: 0.65rem;
+}
+.text-slate-500 {
+  color: #64748b;
+}
+.bg-slate-100 {
+  background-color: #f1f5f9;
+}
+.w-16 {
+  width: 4rem;
+}
+.h-1 {
+  height: 0.25rem;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.bg-green-500 {
+  background-color: #22c55e;
+}
+.bg-orange-500 {
+  background-color: #f97316;
+}
+.bg-red-500 {
+  background-color: #ef4444;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.justify-center {
+  justify-content: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.items-center {
+  align-items: center;
+}

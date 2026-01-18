@@ -1,0 +1,15 @@
+<!-- Show sidebar and header only when logged in -->
+<ng-container *ngIf="isLoggedIn(); else loginLayout">
+  <app-sidebar></app-sidebar>
+  <div class="main-layout">
+    <app-header></app-header>
+    <main class="content-area">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</ng-container>
+
+<!-- Login page has its own full-screen layout -->
+<ng-template #loginLayout>
+  <router-outlet></router-outlet>
+</ng-template>

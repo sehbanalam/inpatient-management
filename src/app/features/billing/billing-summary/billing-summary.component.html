@@ -1,0 +1,155 @@
+<div class="billing-container">
+  <div class="header-row">
+    <h1 class="page-title">Patient Billing Ledger</h1>
+    <div class="header-actions">
+      <p-button
+        label="Add Charge"
+        icon="pi pi-plus"
+        size="small"
+        [outlined]="true"
+      ></p-button>
+      <p-button
+        label="Final Settlement"
+        icon="pi pi-check-circle"
+        size="small"
+      ></p-button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card mini blue">
+      <span class="label">TOTAL REVENUE (MTD)</span>
+      <span class="value">₹12.4M</span>
+    </div>
+    <div class="kpi-card mini green">
+      <span class="label">COLLECTED</span>
+      <span class="value">₹9.8M</span>
+    </div>
+    <div class="kpi-card mini orange">
+      <span class="label">PENDING (INSURANCE)</span>
+      <span class="value">₹1.5M</span>
+    </div>
+    <div class="kpi-card mini red">
+      <span class="label">OVERDUE (PATIENT)</span>
+      <div class="flex justify-between items-baseline">
+        <span class="value">₹1.1M</span>
+        <span class="sub-text text-red-500 font-bold">CRITICAL</span>
+      </div>
+    </div>
+    <div class="kpi-card mini purple">
+      <span class="label">AVG CLAIM TIME</span>
+      <span class="value">14d</span>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <p-card styleClass="compact-card h-full">
+      <ng-template pTemplate="header">
+        <div
+          class="flex justify-between items-center p-3 border-b border-slate-100"
+        >
+          <span class="font-bold text-lg">Detailed Claims & Invoices</span>
+          <div class="filters flex gap-2">
+            <p-iconField iconPosition="left">
+              <p-inputIcon styleClass="pi pi-search"></p-inputIcon>
+              <input
+                pInputText
+                type="text"
+                (input)="onGlobalFilter($event)"
+                placeholder="Search Invoice, Patient..."
+                class="p-inputtext-sm w-full"
+              />
+            </p-iconField>
+            <p-button icon="pi pi-filter" [text]="true" size="small"></p-button>
+            <p-button
+              icon="pi pi-download"
+              [text]="true"
+              size="small"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <p-table
+        [value]="bills"
+        #dt1
+        [paginator]="true"
+        [rows]="10"
+        [globalFilterFields]="[
+          'id',
+          'patientName',
+          'patientId',
+          'status',
+          'type',
+        ]"
+        styleClass="p-datatable-sm p-datatable-striped"
+        [scrollable]="true"
+        scrollHeight="calc(100vh - 280px)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="id" style="width: 8rem">
+              Invoice ID <p-sortIcon field="id"></p-sortIcon>
+            </th>
+            <th pSortableColumn="patientName" style="width: 15rem">
+              Patient <p-sortIcon field="patientName"></p-sortIcon>
+            </th>
+            <th pSortableColumn="date" style="width: 10rem">
+              Date <p-sortIcon field="date"></p-sortIcon>
+            </th>
+            <th pSortableColumn="type" style="width: 10rem">
+              Type <p-sortIcon field="type"></p-sortIcon>
+            </th>
+            <th pSortableColumn="amount" class="text-right">
+              Amount <p-sortIcon field="amount"></p-sortIcon>
+            </th>
+            <th
+              pSortableColumn="status"
+              style="width: 10rem"
+              class="text-center"
+            >
+              Status <p-sortIcon field="status"></p-sortIcon>
+            </th>
+            <th class="text-right">Action</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-bill>
+          <tr>
+            <td class="font-mono text-xs text-slate-500">{{ bill.id }}</td>
+            <td>
+              <div class="flex flex-col">
+                <span class="font-bold text-slate-700">{{
+                  bill.patientName
+                }}</span>
+                <span class="text-xs text-slate-500">{{ bill.patientId }}</span>
+              </div>
+            </td>
+            <td class="text-xs">{{ bill.date }}</td>
+            <td>
+              <span
+                class="text-xs bg-slate-100 px-2 py-1 rounded text-slate-600 font-bold uppercase"
+                >{{ bill.type }}</span
+              >
+            </td>
+            <td class="text-right font-bold">
+              {{ bill.amount | currency: "INR" }}
+            </td>
+            <td class="text-center">
+              <p-tag
+                [value]="bill.status"
+                [severity]="getStatusSeverity(bill.status)"
+              ></p-tag>
+            </td>
+            <td class="text-right">
+              <p-button
+                icon="pi pi-print"
+                [text]="true"
+                size="small"
+              ></p-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </div>
+</div>

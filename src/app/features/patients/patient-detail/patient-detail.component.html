@@ -1,0 +1,171 @@
+<div class="detail-container" *ngIf="patient">
+  <div class="breadcrumb">
+    <a routerLink="/patients">Patients</a> /
+    <span class="active">{{ patient.name }}</span>
+  </div>
+
+  <div class="profile-strip">
+    <div class="profile-main">
+      <img
+        src="https://ui-avatars.com/api/?name={{
+          patient.name
+        }}&background=38bdf8&color=fff"
+        alt="Avatar"
+      />
+      <div class="profile-info">
+        <h2>
+          {{ patient.name }}
+          <p-tag
+            [value]="patient.status"
+            [severity]="getSeverity(patient.status)"
+            [rounded]="true"
+          ></p-tag>
+        </h2>
+        <div class="meta-row">
+          <span class="meta-item">#PAT-{{ patient.id }}00</span>
+          <span class="sep">|</span>
+          <span class="meta-item">{{ patient.age }} yrs</span>
+          <span class="sep">|</span>
+          <span class="meta-item">{{ patient.gender }}</span>
+          <span class="sep">|</span>
+          <span class="meta-item"
+            ><strong>Ward:</strong> {{ patient.ward }} ({{ patient.bed }})</span
+          >
+        </div>
+      </div>
+    </div>
+    <div class="strip-actions">
+      <p-button
+        label="Clinical Note"
+        icon="pi pi-plus"
+        size="small"
+        [outlined]="true"
+      ></p-button>
+      <p-button
+        label="Discharge"
+        icon="pi pi-sign-out"
+        size="small"
+        severity="danger"
+      ></p-button>
+    </div>
+  </div>
+
+  <div class="clinical-grid">
+    <div class="clinical-left">
+      <div class="vitals-strip">
+        <div class="vital-item">
+          <span class="l">Heart Rate</span>
+          <span class="v text-primary">{{ patient.vitals.heartRate }} bpm</span>
+        </div>
+        <div class="vital-item">
+          <span class="l">BP</span>
+          <span class="v">{{ patient.vitals.bloodPressure }}</span>
+        </div>
+        <div class="vital-item">
+          <span class="l">Temp</span>
+          <span class="v">{{ patient.vitals.temp }}</span>
+        </div>
+        <div class="vital-item">
+          <span class="l">Spo2</span>
+          <span class="v text-success">98%</span>
+        </div>
+      </div>
+
+      <p-tabs value="0" class="mini-tabs mt-2">
+        <p-tablist>
+          <p-tab value="0">Current Meds</p-tab>
+          <p-tab value="1">Lab Results</p-tab>
+          <p-tab value="2">Clinical History</p-tab>
+        </p-tablist>
+        <p-tabpanels>
+          <p-tabpanel value="0">
+            <table class="compact-table">
+              <thead>
+                <tr>
+                  <th>Medication</th>
+                  <th>Dosage</th>
+                  <th>Freq</th>
+                  <th>Next</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Paracetamol</td>
+                  <td>500mg</td>
+                  <td>TID</td>
+                  <td>20:00</td>
+                </tr>
+                <tr>
+                  <td>Amoxicillin</td>
+                  <td>250mg</td>
+                  <td>BID</td>
+                  <td>22:00</td>
+                </tr>
+                <tr>
+                  <td>Pantoprazole</td>
+                  <td>40mg</td>
+                  <td>OD</td>
+                  <td>08:00 (Tomorrow)</td>
+                </tr>
+              </tbody>
+            </table>
+          </p-tabpanel>
+          <p-tabpanel value="1">
+            <div class="lab-row">
+              <span class="lab-name">Hemoglobin</span>
+              <span class="lab-val">14.2 g/dL</span>
+              <p-tag value="Normal" severity="success"></p-tag>
+            </div>
+            <div class="lab-row">
+              <span class="lab-name">WBC Count</span>
+              <span class="lab-val">11,500 /mcL</span>
+              <p-tag value="High" severity="warn"></p-tag>
+            </div>
+          </p-tabpanel>
+          <p-tabpanel value="2">
+            <div class="history-note">
+              <strong>Allergies:</strong> Penicillin (Skin Rash)<br />
+              <strong>Past:</strong> Type 2 Diabetes (Managed)<br />
+              <strong>Social:</strong> Non-smoker.
+            </div>
+          </p-tabpanel>
+        </p-tabpanels>
+      </p-tabs>
+    </div>
+
+    <div class="clinical-right">
+      <p-card header="Quick Order Panel" styleClass="compact-card">
+        <div class="order-list">
+          <button class="order-btn">
+            <i class="pi pi-bolt"></i> STAT Injection
+          </button>
+          <button class="order-btn">
+            <i class="pi pi-microchip"></i> Lab: CBC/LFT
+          </button>
+          <button class="order-btn">
+            <i class="pi pi-images"></i> Radiology: X-Ray Chest
+          </button>
+          <button class="order-btn">
+            <i class="pi pi-external-link"></i> Refer to Specialist
+          </button>
+        </div>
+      </p-card>
+
+      <p-card header="Billing Estimate" styleClass="compact-card mt-2">
+        <div class="billing-mini">
+          <div class="row">
+            <span>Total Charges</span><strong>₹24,500</strong>
+          </div>
+          <div class="row">
+            <span>Estimated Due</span
+            ><strong class="text-danger">₹12,200</strong>
+          </div>
+          <p-button
+            label="Generate Intermediate Bill"
+            styleClass="p-button-text p-button-sm w-full mt-1"
+          ></p-button>
+        </div>
+      </p-card>
+    </div>
+  </div>
+</div>

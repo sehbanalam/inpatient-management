@@ -1,0 +1,171 @@
+<div class="dashboard-container">
+  <div class="header-row">
+    <h1 class="page-title">
+      Hospital Command Center <span class="live-indicator">● LIVE</span>
+    </h1>
+    <div class="header-controls">
+      <span class="last-updated">Last Sync: 17:55:20</span>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card mini blue">
+      <span class="label">ADMISSIONS</span>
+      <div class="flex justify-between items-baseline">
+        <span class="value">124</span>
+        <span class="text-xs text-green-500 font-bold">+8</span>
+      </div>
+    </div>
+    <div class="kpi-card mini green">
+      <span class="label">OCCUPANCY</span>
+      <div class="flex justify-between items-baseline">
+        <span class="value">82%</span>
+        <span class="sub-text">68/82</span>
+      </div>
+    </div>
+    <div class="kpi-card mini red">
+      <span class="label">ALERTS</span>
+      <div class="flex justify-between items-baseline">
+        <span class="value">04</span>
+        <span class="text-xs text-red-500 font-bold bg-red-50 px-1 rounded"
+          >CRITICAL</span
+        >
+      </div>
+    </div>
+    <div class="kpi-card mini orange">
+      <span class="label">WAIT TIME</span>
+      <div class="flex justify-between items-baseline">
+        <span class="value">18m</span>
+        <span class="text-xs text-red-500 font-bold">-2m</span>
+      </div>
+    </div>
+    <div class="kpi-card mini purple">
+      <span class="label">SURGERIES</span>
+      <div class="flex justify-between items-baseline">
+        <span class="value">12</span>
+        <span class="sub-text">Today</span>
+      </div>
+    </div>
+    <div class="kpi-card mini cyan">
+      <span class="label">DISCHARGES</span>
+      <div class="flex justify-between items-baseline">
+        <span class="value">09</span>
+        <span class="sub-text">Pending</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-row grid grid-cols-3 gap-3 mb-3">
+    <div class="col-span-2">
+      <p-card
+        header="Hospital Activity & Revenue Trends"
+        styleClass="compact-card h-full"
+      >
+        <p-chart
+          type="bar"
+          [data]="revenueChartData"
+          [options]="revenueChartOptions"
+          height="320px"
+        ></p-chart>
+      </p-card>
+    </div>
+    <div class="col-span-1">
+      <p-card
+        header="Patient Distribution by Dept"
+        styleClass="compact-card h-full"
+      >
+        <div class="flex justify-center items-center h-full pb-4">
+          <p-chart
+            type="doughnut"
+            [data]="departmentChartData"
+            [options]="departmentChartOptions"
+            height="280px"
+          ></p-chart>
+        </div>
+      </p-card>
+    </div>
+  </div>
+
+  <div class="bottom-row grid grid-cols-2 gap-3">
+    <p-card header="Clinical Critical Alerts" styleClass="compact-card h-full">
+      <p-table
+        [value]="alerts"
+        [rows]="5"
+        styleClass="p-datatable-sm p-datatable-striped"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Patient</th>
+            <th>Detail</th>
+            <th>Status</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-alert>
+          <tr>
+            <td class="font-bold text-xs">{{ alert.patientName }}</td>
+            <td class="text-xs">{{ alert.message }}</td>
+            <td>
+              <span [class]="'sev-tag ' + alert.severity">{{
+                alert.severity
+              }}</span>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+
+    <p-card header="Ward Capacity Summary" styleClass="compact-card h-full">
+      <p-table
+        [value]="wards"
+        [rows]="5"
+        styleClass="p-datatable-sm p-datatable-striped"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>Ward</th>
+            <th class="text-right">Occupancy</th>
+            <th class="text-right">Status</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-ward>
+          <tr>
+            <td class="font-bold text-xs">
+              {{ ward.name }}
+              <div class="text-tiny text-slate-500">
+                Cap: {{ ward.totalBeds }}
+              </div>
+            </td>
+            <td class="text-right">
+              <div class="flex items-center justify-end gap-2">
+                <span class="text-xs font-bold"
+                  >{{ getUtilization(ward) }}%</span
+                >
+                <div class="w-16 h-1 bg-slate-100 rounded overflow-hidden">
+                  <div
+                    class="h-full"
+                    [style.width.%]="getUtilization(ward)"
+                    [class.bg-green-500]="getUtilization(ward) <= 75"
+                    [class.bg-orange-500]="
+                      getUtilization(ward) > 75 && getUtilization(ward) <= 90
+                    "
+                    [class.bg-red-500]="getUtilization(ward) > 90"
+                  ></div>
+                </div>
+              </div>
+            </td>
+            <td class="text-right">
+              <span
+                class="status-dot"
+                [class.bg-green-500]="ward.availableBeds > 5"
+                [class.bg-orange-500]="
+                  ward.availableBeds <= 5 && ward.availableBeds > 0
+                "
+                [class.bg-red-500]="ward.availableBeds === 0"
+              ></span>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </div>
+</div>

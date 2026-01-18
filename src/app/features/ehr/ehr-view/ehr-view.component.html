@@ -1,0 +1,142 @@
+<div class="ehr-container">
+  <div class="header-row">
+    <h1 class="page-title">Electronic Health Record (EHR)</h1>
+    <div class="header-actions">
+      <p-button
+        label="Add Medical Record"
+        icon="pi pi-file-edit"
+        size="small"
+      ></p-button>
+      <p-button
+        label="Share Report"
+        icon="pi pi-share-alt"
+        size="small"
+        [outlined]="true"
+        severity="secondary"
+        class="ml-2"
+      ></p-button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card mini blue">
+      <span class="label">TOTAL RECORDS</span>
+      <span class="value">45,201</span>
+    </div>
+    <div class="kpi-card mini green">
+      <span class="label">NEW TODAY</span>
+      <span class="value">85</span>
+    </div>
+    <div class="kpi-card mini orange">
+      <span class="label">PENDING REVIEW</span>
+      <span class="value">12</span>
+    </div>
+    <div class="kpi-card mini red">
+      <span class="label">CRITICAL FLAGS</span>
+      <div class="flex justify-between items-baseline">
+        <span class="value">04</span>
+        <span class="sub-text text-red-500 font-bold">URGENT</span>
+      </div>
+    </div>
+    <div class="kpi-card mini purple">
+      <span class="label">LAB REPORTS</span>
+      <span class="value">28</span>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <p-card styleClass="compact-card h-full">
+      <ng-template pTemplate="header">
+        <div
+          class="flex justify-between items-center p-3 border-b border-slate-100"
+        >
+          <span class="font-bold text-lg">Patient Medical History</span>
+          <div class="filters flex gap-2">
+            <p-iconField iconPosition="left">
+              <p-inputIcon styleClass="pi pi-search"></p-inputIcon>
+              <input
+                pInputText
+                type="text"
+                (input)="onGlobalFilter($event)"
+                placeholder="Search Record, Patient..."
+                class="p-inputtext-sm w-full"
+              />
+            </p-iconField>
+            <p-button icon="pi pi-filter" [text]="true" size="small"></p-button>
+            <p-button
+              icon="pi pi-download"
+              [text]="true"
+              size="small"
+            ></p-button>
+          </div>
+        </div>
+      </ng-template>
+
+      <p-table
+        [value]="records"
+        #dt1
+        [paginator]="true"
+        [rows]="10"
+        [globalFilterFields]="[
+          'id',
+          'patientName',
+          'patientId',
+          'type',
+          'doctor',
+        ]"
+        styleClass="p-datatable-sm p-datatable-striped"
+        [scrollable]="true"
+        scrollHeight="calc(100vh - 280px)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="id" style="width: 10rem">
+              Record ID <p-sortIcon field="id"></p-sortIcon>
+            </th>
+            <th pSortableColumn="patientName" style="width: 15rem">
+              Patient <p-sortIcon field="patientName"></p-sortIcon>
+            </th>
+            <th pSortableColumn="date" style="width: 10rem">
+              Date <p-sortIcon field="date"></p-sortIcon>
+            </th>
+            <th pSortableColumn="type" style="width: 15rem">
+              Type <p-sortIcon field="type"></p-sortIcon>
+            </th>
+            <th>Details / Diagnosis</th>
+            <th pSortableColumn="doctor" style="width: 10rem">
+              Doctor <p-sortIcon field="doctor"></p-sortIcon>
+            </th>
+            <th class="text-right">Action</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-rec>
+          <tr>
+            <td class="font-mono text-xs text-slate-500">{{ rec.id }}</td>
+            <td>
+              <div class="flex flex-col">
+                <span class="font-bold text-slate-700">{{
+                  rec.patientName
+                }}</span>
+                <span class="text-xs text-slate-500">{{ rec.patientId }}</span>
+              </div>
+            </td>
+            <td class="text-xs">{{ rec.date }}</td>
+            <td>
+              <p-tag
+                [value]="rec.type"
+                [severity]="getTypeSeverity(rec.type)"
+              ></p-tag>
+            </td>
+            <td>
+              <span class="text-sm font-medium">{{ rec.details }}</span>
+            </td>
+            <td class="text-xs text-slate-600">{{ rec.doctor }}</td>
+            <td class="text-right">
+              <p-button icon="pi pi-eye" [text]="true" size="small"></p-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </div>
+</div>

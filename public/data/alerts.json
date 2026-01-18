@@ -1,0 +1,34 @@
+[
+  {
+    "id": 1,
+    "patientName": "Arjun Sharma",
+    "message": "Abnormal heart rate detected (110 bpm)",
+    "severity": "high",
+    "timestamp": "2024-03-22T10:30:00",
+    "status": "unread"
+  },
+  {
+    "id": 2,
+    "patientName": "Ananya Iyer",
+    "message": "Low blood pressure alert (90/60)",
+    "severity": "critical",
+    "timestamp": "2024-03-22T10:45:00",
+    "status": "unread"
+  },
+  {
+    "id": 3,
+    "patientName": "Rahul Verma",
+    "message": "Medication overdue: Antibiotics",
+    "severity": "medium",
+    "timestamp": "2024-03-22T09:00:00",
+    "status": "read"
+  },
+  {
+    "id": 4,
+    "patientName": "System",
+    "message": "General Ward reaching capacity (85%)",
+    "severity": "low",
+    "timestamp": "2024-03-22T11:00:00",
+    "status": "unread"
+  }
+]

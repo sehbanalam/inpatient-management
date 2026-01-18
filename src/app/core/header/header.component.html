@@ -1,0 +1,100 @@
+<header class="header" *ngIf="isLoggedIn()">
+  <div class="search-bar">
+    <p-iconField iconPosition="left">
+      <p-inputIcon styleClass="pi pi-search"></p-inputIcon>
+      <input
+        pInputText
+        type="text"
+        placeholder="Search patients, doctors..."
+        class="w-full header-search"
+      />
+    </p-iconField>
+  </div>
+
+  <div class="header-actions">
+    <div class="notification-icon" (click)="showNotifications = true">
+      <i class="pi pi-bell p-overlay-badge" style="font-size: 1.2rem">
+        <span class="custom-badge">4</span>
+      </i>
+    </div>
+
+    <div
+      class="user-profile"
+      *ngIf="currentUser() as user"
+      (click)="toggleUserMenu()"
+    >
+      <div class="user-avatar">
+        <i [class]="getRoleIcon()"></i>
+      </div>
+      <div class="user-info">
+        <span class="user-name">{{ user.displayName }}</span>
+        <span [class]="getRoleBadgeClass()">{{ user.role | uppercase }}</span>
+      </div>
+      <i class="pi pi-chevron-down dropdown-icon"></i>
+    </div>
+
+    <!-- User Dropdown Menu -->
+    <div
+      class="user-dropdown"
+      *ngIf="showUserMenu"
+      (mouseleave)="showUserMenu = false"
+    >
+      <div class="dropdown-header">
+        <i [class]="getRoleIcon() + ' header-icon'"></i>
+        <div>
+          <div class="dropdown-name">{{ currentUser()?.displayName }}</div>
+          <div class="dropdown-role">
+            {{ currentUser()?.role | titlecase }} Account
+          </div>
+        </div>
+      </div>
+      <div class="dropdown-divider"></div>
+      <div class="dropdown-item" (click)="onProfileClick()">
+        <i class="pi pi-user"></i>
+        <span>Profile</span>
+      </div>
+      <div class="dropdown-item" (click)="onSettingsClick()">
+        <i class="pi pi-cog"></i>
+        <span>Settings</span>
+      </div>
+      <div class="dropdown-divider"></div>
+      <div class="dropdown-item logout" (click)="onLogout()">
+        <i class="pi pi-sign-out"></i>
+        <span>Logout</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<p-sidebar
+  [(visible)]="showNotifications"
+  position="right"
+  styleClass="w-30rem p-sidebar-md"
+  [modal]="true"
+>
+  <ng-template pTemplate="header">
+    <span class="font-bold text-xl">Clinical Alerts & Tasks</span>
+  </ng-template>
+  <div class="alerts-list">
+    <div
+      *ngFor="let alert of alerts"
+      class="alert-item"
+      [ngClass]="alert.severity"
+    >
+      <div class="alert-top">
+        <span class="alert-type">{{ alert.type }}</span>
+        <span class="alert-time">{{ alert.time }}</span>
+      </div>
+      <div class="alert-msg">{{ alert.message }}</div>
+      <div class="alert-action" *ngIf="alert.actionRequired">
+        <p-button
+          label="Review Now"
+          size="small"
+          [outlined]="true"
+          severity="info"
+          styleClass="p-button-xs"
+        ></p-button>
+      </div>
+    </div>
+  </div>
+</p-sidebar>

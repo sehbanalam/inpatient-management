@@ -1,0 +1,120 @@
+<div class="pharmacy-container">
+  <div class="header-row">
+    <h1 class="page-title">Pharmacy Inventory Management</h1>
+    <div class="header-actions">
+      <p-button
+        label="New Purchase Order"
+        icon="pi pi-cart-plus"
+        size="small"
+        [outlined]="true"
+      ></p-button>
+      <p-button label="Add New Drug" icon="pi pi-plus" size="small"></p-button>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card mini blue">
+      <span class="label">TOTAL ITEMS</span>
+      <span class="value">1,245</span>
+    </div>
+    <div class="kpi-card mini orange">
+      <span class="label">LOW STOCK</span>
+      <span class="value">05</span>
+    </div>
+    <div class="kpi-card mini red">
+      <span class="label">EXPIRED</span>
+      <span class="value">02</span>
+    </div>
+    <div class="kpi-card mini purple">
+      <span class="label">RE-ORDER</span>
+      <span class="value">08</span>
+    </div>
+    <!-- Fillers for alignment -->
+    <div class="kpi-card mini" style="visibility: hidden"></div>
+    <div class="kpi-card mini" style="visibility: hidden"></div>
+  </div>
+
+  <div class="main-content">
+    <p-card styleClass="compact-card h-full">
+      <ng-template pTemplate="header">
+        <div
+          class="flex justify-between items-center p-3 border-b border-slate-100"
+        >
+          <span class="font-bold text-lg">Inventory List</span>
+          <div class="flex gap-2">
+            <p-iconField iconPosition="left">
+              <p-inputIcon styleClass="pi pi-search"></p-inputIcon>
+              <input
+                pInputText
+                type="text"
+                (input)="onGlobalFilter($event)"
+                placeholder="Search drugs..."
+                class="p-inputtext-sm w-full"
+              />
+            </p-iconField>
+          </div>
+        </div>
+      </ng-template>
+
+      <p-table
+        [value]="inventory"
+        #dt1
+        [paginator]="true"
+        [rows]="10"
+        [globalFilterFields]="['name', 'genericName', 'category', 'status']"
+        styleClass="p-datatable-sm p-datatable-striped"
+        [scrollable]="true"
+        scrollHeight="calc(100vh - 280px)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="name">
+              Drug Name <p-sortIcon field="name"></p-sortIcon>
+            </th>
+            <th pSortableColumn="category" style="width: 10rem">
+              Category <p-sortIcon field="category"></p-sortIcon>
+            </th>
+            <th pSortableColumn="stock" style="width: 8rem" class="text-right">
+              Stock Level <p-sortIcon field="stock"></p-sortIcon>
+            </th>
+            <th pSortableColumn="price" style="width: 8rem" class="text-right">
+              Unit Price <p-sortIcon field="price"></p-sortIcon>
+            </th>
+            <th style="width: 8rem">Expiry</th>
+            <th pSortableColumn="status" style="width: 10rem">
+              Status <p-sortIcon field="status"></p-sortIcon>
+            </th>
+            <th class="text-center" style="width: 6rem">Action</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-item>
+          <tr>
+            <td>
+              <div class="cell-stack">
+                <span class="font-bold">{{ item.name }}</span>
+                <span class="sub-text">{{ item.genericName }}</span>
+              </div>
+            </td>
+            <td class="text-xs">{{ item.category }}</td>
+            <td class="font-bold text-right">{{ item.stock }}</td>
+            <td class="text-right">{{ item.price | currency: "INR" }}</td>
+            <td class="text-xs">{{ item.expiry }}</td>
+            <td>
+              <p-tag
+                [value]="item.status"
+                [severity]="getStockSeverity(item.status)"
+              ></p-tag>
+            </td>
+            <td class="text-center">
+              <p-button
+                icon="pi pi-pencil"
+                [text]="true"
+                size="small"
+              ></p-button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </div>
+</div>

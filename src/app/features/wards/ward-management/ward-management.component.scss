@@ -1,0 +1,76 @@
+.ward-container {
+  padding: 0;
+  min-height: calc(100vh - 48px);
+  background: transparent;
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.page-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+}
+.main-content {
+  margin-top: 1rem;
+}
+
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.items-baseline {
+  align-items: baseline;
+}
+.items-center {
+  align-items: center;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.w-8 {
+  width: 2rem;
+}
+
+.border-b {
+  border-bottom: 1px solid #f1f5f9;
+}
+.border-slate-100 {
+  border-color: #f1f5f9;
+}
+.p-3 {
+  padding: 0.75rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.text-slate-700 {
+  color: #334155;
+}
+.text-slate-500 {
+  color: #64748b;
+}
+
+.text-right {
+  text-align: right;
+}

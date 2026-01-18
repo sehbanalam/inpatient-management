@@ -1,0 +1,56 @@
+<div class="sidebar" *ngIf="user$ | async as user">
+  <div class="logo">
+    <i class="pi pi-plus-circle"></i>
+    <span>MedMetrix</span>
+  </div>
+  <nav>
+    <ul>
+      <li>
+        <a routerLink="/dashboard" routerLinkActive="active"
+          ><i class="pi pi-home"></i> Dashboard</a
+        >
+      </li>
+      <li>
+        <a routerLink="/patients" routerLinkActive="active"
+          ><i class="pi pi-users"></i> Patients</a
+        >
+      </li>
+      <li>
+        <a routerLink="/wards" routerLinkActive="active"
+          ><i class="pi pi-database"></i> Wards & Beds</a
+        >
+      </li>
+      <li>
+        <a routerLink="/appointments" routerLinkActive="active"
+          ><i class="pi pi-calendar"></i> Appointments</a
+        >
+      </li>
+      <li>
+        <a routerLink="/ehr/1" routerLinkActive="active"
+          ><i class="pi pi-file"></i> Health Records</a
+        >
+      </li>
+      <li>
+        <a routerLink="/pharmacy" routerLinkActive="active"
+          ><i class="pi pi-box"></i> Pharmacy</a
+        >
+      </li>
+      <li *ngIf="user.role !== 'Nurse'">
+        <a routerLink="/billing/1" routerLinkActive="active"
+          ><i class="pi pi-wallet"></i> Billing</a
+        >
+      </li>
+    </ul>
+  </nav>
+  <div
+    class="role-switcher"
+    (click)="cycleRole(user.role)"
+    title="Click to Switch Role"
+  >
+    <div class="role-label">Current Role</div>
+    <div class="role-tag" [ngClass]="user.role.toLowerCase()">
+      {{ user.role }}
+      <i class="pi pi-sync ml-2" style="font-size: 0.6rem"></i>
+    </div>
+  </div>
+</div>

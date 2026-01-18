@@ -1,0 +1,67 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <i class="pi pi-heart-fill logo-icon"></i>
+      <h1>Inpatient Management</h1>
+      <p class="subtitle">Hospital Command Center</p>
+    </div>
+
+    <form (ngSubmit)="onLogin()" class="login-form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          pInputText
+          id="username"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Enter username"
+          autocomplete="username"
+          class="w-full"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <p-password
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          placeholder="Enter password"
+          [feedback]="false"
+          [toggleMask]="true"
+          styleClass="w-full"
+          inputStyleClass="w-full"
+        ></p-password>
+      </div>
+
+      <div class="error-message" *ngIf="errorMessage">
+        <i class="pi pi-exclamation-circle"></i>
+        {{ errorMessage }}
+      </div>
+
+      <p-button
+        type="submit"
+        label="Sign In"
+        icon="pi pi-sign-in"
+        styleClass="w-full"
+        [loading]="isLoading"
+      ></p-button>
+    </form>
+
+    <div class="demo-credentials">
+      <p class="demo-title">Demo Credentials</p>
+      <div class="cred-row">
+        <span class="role">Admin:</span>
+        <code>admin / admin</code>
+      </div>
+      <div class="cred-row">
+        <span class="role">Doctor:</span>
+        <code>doctor / doctor</code>
+      </div>
+      <div class="cred-row">
+        <span class="role">Nurse:</span>
+        <code>nurse / nurse</code>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+.patient-container {
+  padding: 0;
+  min-height: calc(100vh - 48px);
+  background: transparent;
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.page-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+}
+.main-content {
+  margin-top: 1rem;
+}
+
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.items-baseline {
+  align-items: baseline;
+}
+.items-center {
+  align-items: center;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.border-b {
+  border-bottom: 1px solid #f1f5f9;
+}
+.border-slate-100 {
+  border-color: #f1f5f9;
+}
+.p-3 {
+  padding: 0.75rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-medium {
+  font-weight: 500;
+}
+.text-slate-700 {
+  color: #334155;
+}
+.text-slate-500 {
+  color: #64748b;
+}
+.text-slate-400 {
+  color: #94a3b8;
+}
+
+.hover\:text-blue-600:hover {
+  color: #2563eb;
+}
+.no-underline {
+  text-decoration: none;
+}
+.text-right {
+  text-align: right;
+}
+
+.vitals-display {
+  display: flex;
+  gap: 0.25rem;
+}
+.v-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 3px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+}
+.v-pill.hr.alert {
+  color: #ef4444;
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+.v-pill.bp {
+  color: #0ea5e9;
+  background: #e0f2fe;
+  border-color: #bae6fd;
+}
+.text-muted {
+  color: #94a3b8;
+}
+.text-center {
+  text-align: center;
+}
