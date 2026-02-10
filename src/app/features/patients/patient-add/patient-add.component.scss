@@ -1,0 +1,78 @@
+// Standard CSS rules to force full width without relying on @apply
+:host ::ng-deep {
+  .p-fluid {
+    width: 100%;
+  }
+
+  .p-inputtext,
+  .p-inputnumber,
+  .p-dropdown,
+  .p-calendar,
+  .p-inputtextarea {
+    width: 100% !important;
+    max-width: 100%;
+  }
+
+  .p-inputnumber-input {
+    width: 100% !important;
+  }
+
+  .p-dropdown {
+    width: 100% !important;
+  }
+
+  .p-calendar {
+    width: 100% !important;
+
+    .p-inputtext {
+      width: 100% !important;
+    }
+  }
+
+  .p-card {
+    border: none;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border-radius: 16px;
+
+    .p-card-body {
+      padding: 2.5rem;
+    }
+  }
+}
+
+.patient-add-container {
+  padding-bottom: 4rem;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.section-title {
+  position: relative;
+  padding-left: 1rem;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 4px;
+    background-color: var(--primary-color, #3b82f6);
+    border-radius: 4px;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

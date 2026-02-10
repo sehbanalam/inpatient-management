@@ -27,6 +27,14 @@ export const routes: Routes = [
     canActivate: [authGuard],
   },
   {
+    path: 'patients/add',
+    loadComponent: () =>
+      import('./features/patients/patient-add/patient-add.component').then(
+        (m) => m.PatientAddComponent,
+      ),
+    canActivate: [authGuard],
+  },
+  {
     path: 'patients/:id',
     loadComponent: () =>
       import('./features/patients/patient-detail/patient-detail.component').then(

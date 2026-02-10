@@ -1,0 +1,388 @@
+<div class="patient-add-container fade-in py-8">
+  <div class="max-w-6xl mx-auto px-4">
+    <div class="header-section mb-8 flex justify-between items-center">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900 tracking-tight">
+          Admit New Patient
+        </h1>
+        <p class="text-slate-500 mt-1 text-lg">
+          Enter patient details for admission decision
+        </p>
+      </div>
+      <p-button
+        label="Back to List"
+        icon="pi pi-arrow-left"
+        [outlined]="true"
+        severity="secondary"
+        (onClick)="onCancel()"
+      >
+      </p-button>
+    </div>
+
+    <form [formGroup]="patientForm" (ngSubmit)="onSubmit()" class="p-fluid">
+      <p-card styleClass="shadow-sm">
+        <!-- Personal Information Section -->
+        <div class="section mb-10">
+          <h3
+            class="text-xl font-bold text-slate-800 border-b border-slate-100 pb-4 mb-6 flex items-center gap-3 section-title"
+          >
+            Personal Information
+          </h3>
+          <div class="grid grid-cols-12 gap-x-8 gap-y-6">
+            <div class="col-span-12 md:col-span-6 flex flex-col gap-2">
+              <label
+                for="name"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Full Name</label
+              >
+              <input
+                pInputText
+                id="name"
+                formControlName="name"
+                placeholder="Enter full name"
+                [class.ng-invalid]="
+                  patientForm.get('name')?.invalid &&
+                  patientForm.get('name')?.touched
+                "
+              />
+              <small
+                *ngIf="
+                  patientForm.get('name')?.invalid &&
+                  patientForm.get('name')?.touched
+                "
+                class="text-red-500 block"
+                >Name is required.</small
+              >
+            </div>
+
+            <div class="col-span-12 md:col-span-3 flex flex-col gap-2">
+              <label
+                for="age"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Age</label
+              >
+              <p-inputNumber
+                id="age"
+                formControlName="age"
+                placeholder="Age"
+                [min]="0"
+                [max]="150"
+                [class.ng-invalid]="
+                  patientForm.get('age')?.invalid &&
+                  patientForm.get('age')?.touched
+                "
+              ></p-inputNumber>
+              <small
+                *ngIf="
+                  patientForm.get('age')?.invalid &&
+                  patientForm.get('age')?.touched
+                "
+                class="text-red-500 block"
+                >Age is required.</small
+              >
+            </div>
+
+            <div class="col-span-12 md:col-span-3 flex flex-col gap-2">
+              <label
+                for="gender"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Gender</label
+              >
+              <p-dropdown
+                id="gender"
+                [options]="genderOptions"
+                formControlName="gender"
+                placeholder="Select"
+                appendTo="body"
+                [class.ng-invalid]="
+                  patientForm.get('gender')?.invalid &&
+                  patientForm.get('gender')?.touched
+                "
+              ></p-dropdown>
+              <small
+                *ngIf="
+                  patientForm.get('gender')?.invalid &&
+                  patientForm.get('gender')?.touched
+                "
+                class="text-red-500 block"
+                >Gender is required.</small
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Medical Details Section -->
+        <div class="section mb-10">
+          <h3
+            class="text-xl font-bold text-slate-800 border-b border-slate-100 pb-4 mb-6 flex items-center gap-3 section-title"
+          >
+            Medical Details
+          </h3>
+          <div class="grid grid-cols-12 gap-x-8 gap-y-6">
+            <div class="col-span-12 md:col-span-4 flex flex-col gap-2">
+              <label
+                for="admissionDate"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Admission Date</label
+              >
+              <p-calendar
+                id="admissionDate"
+                formControlName="admissionDate"
+                dateFormat="yy-mm-dd"
+                [showIcon]="true"
+                appendTo="body"
+                [class.ng-invalid]="
+                  patientForm.get('admissionDate')?.invalid &&
+                  patientForm.get('admissionDate')?.touched
+                "
+              ></p-calendar>
+              <small
+                *ngIf="
+                  patientForm.get('admissionDate')?.invalid &&
+                  patientForm.get('admissionDate')?.touched
+                "
+                class="text-red-500 block"
+                >Date is required.</small
+              >
+            </div>
+
+            <div class="col-span-12 md:col-span-4 flex flex-col gap-2">
+              <label
+                for="doctor"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Attending Doctor</label
+              >
+              <input
+                pInputText
+                id="doctor"
+                formControlName="doctor"
+                placeholder="Dr. Name"
+                [class.ng-invalid]="
+                  patientForm.get('doctor')?.invalid &&
+                  patientForm.get('doctor')?.touched
+                "
+              />
+              <small
+                *ngIf="
+                  patientForm.get('doctor')?.invalid &&
+                  patientForm.get('doctor')?.touched
+                "
+                class="text-red-500 block"
+                >Doctor is required.</small
+              >
+            </div>
+
+            <div class="col-span-12 md:col-span-4 flex flex-col gap-2">
+              <label
+                for="status"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Current Status</label
+              >
+              <p-dropdown
+                id="status"
+                [options]="statusOptions"
+                formControlName="status"
+                placeholder="Select Status"
+                appendTo="body"
+                [class.ng-invalid]="
+                  patientForm.get('status')?.invalid &&
+                  patientForm.get('status')?.touched
+                "
+              ></p-dropdown>
+              <small
+                *ngIf="
+                  patientForm.get('status')?.invalid &&
+                  patientForm.get('status')?.touched
+                "
+                class="text-red-500 block"
+                >Status is required.</small
+              >
+            </div>
+
+            <div class="col-span-12 md:col-span-6 flex flex-col gap-2">
+              <label
+                for="ward"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Ward</label
+              >
+              <input
+                pInputText
+                id="ward"
+                formControlName="ward"
+                placeholder="e.g. ICU, General"
+                [class.ng-invalid]="
+                  patientForm.get('ward')?.invalid &&
+                  patientForm.get('ward')?.touched
+                "
+              />
+              <small
+                *ngIf="
+                  patientForm.get('ward')?.invalid &&
+                  patientForm.get('ward')?.touched
+                "
+                class="text-red-500 block"
+                >Ward is required.</small
+              >
+            </div>
+
+            <div class="col-span-12 md:col-span-6 flex flex-col gap-2">
+              <label
+                for="bed"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Bed Number</label
+              >
+              <input
+                pInputText
+                id="bed"
+                formControlName="bed"
+                placeholder="e.g. A-101"
+                [class.ng-invalid]="
+                  patientForm.get('bed')?.invalid &&
+                  patientForm.get('bed')?.touched
+                "
+              />
+              <small
+                *ngIf="
+                  patientForm.get('bed')?.invalid &&
+                  patientForm.get('bed')?.touched
+                "
+                class="text-red-500 block"
+                >Bed is required.</small
+              >
+            </div>
+
+            <div class="col-span-12 flex flex-col gap-2">
+              <label
+                for="reason"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Reason for Admission</label
+              >
+              <textarea
+                pTextarea
+                id="reason"
+                formControlName="reason"
+                rows="4"
+                placeholder="Brief description of the condition"
+                [fluid]="true"
+                [class.ng-invalid]="
+                  patientForm.get('reason')?.invalid &&
+                  patientForm.get('reason')?.touched
+                "
+              ></textarea>
+              <small
+                *ngIf="
+                  patientForm.get('reason')?.invalid &&
+                  patientForm.get('reason')?.touched
+                "
+                class="text-red-500 block"
+                >Reason is required.</small
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Vitals Section -->
+        <div class="section">
+          <h3
+            class="text-xl font-bold text-slate-800 border-b border-slate-100 pb-4 mb-6 flex items-center gap-3 section-title"
+          >
+            Initial Vitals
+          </h3>
+          <div class="grid grid-cols-12 gap-x-8 gap-y-6" formGroupName="vitals">
+            <div class="col-span-12 md:col-span-4 flex flex-col gap-2">
+              <label
+                for="heartRate"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Heart Rate (bpm)</label
+              >
+              <p-inputNumber
+                id="heartRate"
+                formControlName="heartRate"
+                placeholder="e.g. 72"
+                [class.ng-invalid]="
+                  patientForm.get('vitals.heartRate')?.invalid &&
+                  patientForm.get('vitals.heartRate')?.touched
+                "
+              ></p-inputNumber>
+              <small
+                *ngIf="
+                  patientForm.get('vitals.heartRate')?.invalid &&
+                  patientForm.get('vitals.heartRate')?.touched
+                "
+                class="text-red-500 block"
+                >Required.</small
+              >
+            </div>
+
+            <div class="col-span-12 md:col-span-4 flex flex-col gap-2">
+              <label
+                for="bloodPressure"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Blood Pressure (mmHg)</label
+              >
+              <input
+                pInputText
+                id="bloodPressure"
+                formControlName="bloodPressure"
+                placeholder="e.g. 120/80"
+                [class.ng-invalid]="
+                  patientForm.get('vitals.bloodPressure')?.invalid &&
+                  patientForm.get('vitals.bloodPressure')?.touched
+                "
+              />
+              <small
+                *ngIf="
+                  patientForm.get('vitals.bloodPressure')?.invalid &&
+                  patientForm.get('vitals.bloodPressure')?.touched
+                "
+                class="text-red-500 block"
+                >Required.</small
+              >
+            </div>
+
+            <div class="col-span-12 md:col-span-4 flex flex-col gap-2">
+              <label
+                for="temp"
+                class="text-sm font-semibold text-gray-600 uppercase tracking-wide"
+                >Temperature</label
+              >
+              <input
+                pInputText
+                id="temp"
+                formControlName="temp"
+                placeholder="e.g. 36.6°C"
+                [class.ng-invalid]="
+                  patientForm.get('vitals.temp')?.invalid &&
+                  patientForm.get('vitals.temp')?.touched
+                "
+              />
+              <small
+                *ngIf="
+                  patientForm.get('vitals.temp')?.invalid &&
+                  patientForm.get('vitals.temp')?.touched
+                "
+                class="text-red-500 block"
+                >Required.</small
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="flex justify-end gap-3 mt-10 pt-6 border-t border-slate-100"
+        >
+          <p-button
+            label="Cancel"
+            styleClass="p-button-secondary p-button-outlined"
+            (onClick)="onCancel()"
+          ></p-button>
+          <p-button
+            label="Admit Patient"
+            type="submit"
+            [disabled]="patientForm.invalid"
+          ></p-button>
+        </div>
+      </p-card>
+    </form>
+  </div>
+</div>
